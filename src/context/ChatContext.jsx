@@ -1,12 +1,19 @@
-import { createContext, useContext, useState } from "react"
+import { createContext, useContext, useState, useEffect } from "react"
 import { users as mockUsers } from "../services/mockApi"
 
 const ChatContext = createContext()
 
 const ChatProvider = ({ children }) => {
-  const [users, setUsers] = useState(mockUsers)
+  const [users, setUsers] = useState(() => {
+  const storedUsers = localStorage.getItem("users")
+ return storedUsers ? JSON.parse(storedUsers) : mockUsers
+})
   const [selectedUserId, setSelectedUserId] = useState(null)
   const [loggedUser, setLoggedUser] = useState(JSON.parse(localStorage.getItem("user")) || null)
+
+   useEffect(() => {
+    localStorage.setItem("users", JSON.stringify(users))
+  }, [users])
 
   const handleUser = (user) => {
     setLoggedUser(user)
@@ -18,7 +25,7 @@ const ChatProvider = ({ children }) => {
   }
 
   const login = (userData) => {
-    const foundUser = mockUsers.find(user => user.email === userData.email)
+    const foundUser = users.find(user => user.email === userData.email)
 
     if (!foundUser) {
       return false
@@ -29,10 +36,10 @@ const ChatProvider = ({ children }) => {
     }
   }
 
-  const logout = () => {
-    localStorage.removeItem("user")
-  }
-
+const logout = () => {
+  setLoggedUser(null)
+  localStorage.removeItem("user")
+}
   const handleMessages = (newMessage) => {
     setUsers((prevValue) => prevValue.map((user) =>
       user.id === selectedUserId
