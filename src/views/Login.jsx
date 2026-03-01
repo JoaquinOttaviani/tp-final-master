@@ -19,21 +19,22 @@ const Login = () => {
     setPassword(e.target.value)
   }
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    setError(null)
-    const response = login({ email, password })
+ const handleSubmit = (e) => {
+  e.preventDefault()
+  setError(null)
 
-    if (!response) {
-      setError(true)
-      return
-    }
+  const user = login({ email, password })
 
-    handleUser({ email, password })
-    navigate("/")
+  if (!user) {
+    setError(true)
+    return
   }
 
-  return (
+  handleUser(user)
+  navigate("/")
+}
+  
+   return (
     <section>
       <h2 className="title-login">Bienvenido, inicia sesión</h2>
       <form onSubmit={handleSubmit}>

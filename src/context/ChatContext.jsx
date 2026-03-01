@@ -24,18 +24,15 @@ const ChatProvider = ({ children }) => {
     setSelectedUserId(id)
   }
 
-  const login = (userData) => {
-    const foundUser = users.find(user => user.email === userData.email)
+const login = (userData) => {
+  const foundUser = users.find(user => user.email === userData.email)
 
-    if (!foundUser) {
-      return false
-    }
+  if (!foundUser) return false
+  if (foundUser.password !== userData.password) return false
 
-    if (foundUser.password === userData.password) {
-      return true
-    }
-  }
-
+  return foundUser
+}
+  
 const logout = () => {
   setLoggedUser(null)
   localStorage.removeItem("user")
@@ -53,8 +50,27 @@ const logout = () => {
 
   const selectedUser = users.find(user => user.id === selectedUserId)
 
+const register = (newUserData) => {
+  // ¿Email ya registrado?
+  const exists = users.some(u => u.email === newUserData.email)
+  if (exists) return false
+
+  const newUser = {
+    id: Date.now(),
+    name: newUserData.name,
+    email: newUserData.email,
+    password: newUserData.password
+  }
+
+  setUsers(prev => [...prev, newUser])
+  handleUser(newUser) 
+
+  return true
+}
+
+
   return (
-    <ChatContext.Provider value={{ users, handleSelectedUserId, login, logout, handleUser, loggedUser, handleMessages, selectedUser }}>
+    <ChatContext.Provider value={{ users, handleSelectedUserId, login, logout, handleUser, loggedUser, handleMessages, selectedUser,register }}>
       {children}
     </ChatContext.Provider>
   )
