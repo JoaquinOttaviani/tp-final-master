@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from "react"
 import { ChatContext } from "../context/ChatContext"
-// import { users } from "../services/mockApi.js"
+
 
 const Aside = () => {
   const [search, setSearch] = useState("")
@@ -12,7 +12,7 @@ const Aside = () => {
   }
 
   const filteredUsers = users.filter((user) => {
-    const fullName = `${user.firstName} ${user.lastName}`
+    const fullName = user.name ?? `${user.firstName ?? ""} ${user.lastName ?? ""}`.trim()
     return fullName.toLowerCase().includes(search.toLowerCase())
   })
 
@@ -31,11 +31,10 @@ const Aside = () => {
         {
           filteredUsers.map((user) => (
             <li key={user.id} onClick={() => handleClick(user.id)}>
-              <img src={user.image} alt="" />
-              <div>
-                {user.firstName} {user.lastName}
-                <small>{user.address.country}</small>
-              </div>
+             <img src={user.image ?? "https://i.pravatar.cc/150?img=12"} alt="" />
+            <div> 
+              {user.name ?? `${user.firstName ?? ""} ${user.lastName ?? ""}`.trim()} <small>{user.address?.country ?? ""}</small>
+             </div>
             </li>
           ))
         }
