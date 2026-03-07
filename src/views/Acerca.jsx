@@ -107,14 +107,7 @@ const Acerca = () => {
         </p>
       </section>
 
-      <section>
-        <h2>Dificultades encontradas</h2>
-        <p>
-          Durante el desarrollo surgieron algunos desafíos relacionados con
-          la implementación de rutas protegidas, el manejo del Context API
-          y la persistencia de datos utilizando Local Storage.
-        </p>
-      </section>
+    
 
     </section>
   )

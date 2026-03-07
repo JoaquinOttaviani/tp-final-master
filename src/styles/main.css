@@ -262,41 +262,33 @@ section form button:hover {
 }
 
 
-/* Acerca
+/* acerca styles */
+
 .acerca {
   max-width: 900px;
   margin: 40px auto;
-  padding: 30px;
-  font-family: Arial, Helvetica, sans-serif;
+  padding: 20px;
   line-height: 1.6;
+  font-family: Georgia, serif;
+  max-width: 70ch;
 }
 
 .acerca h1 {
   text-align: center;
   margin-bottom: 40px;
-  color: #222;
 }
 
-.acerca-section {
-  margin-bottom: 35px;
+.acerca section {
+  margin-bottom: 30px;
 }
 
-.acerca-section h2 {
-  margin-bottom: 10px;
-  color: #333;
+.acerca h2 {
   border-bottom: 2px solid #e5e5e5;
-  padding-bottom: 5px;
-}
-
-.acerca-section p {
+  padding-bottom: 6px;
   margin-bottom: 10px;
-  color: #555;
 }
 
-.acerca-section ul {
-  padding-left: 20px;
+.acerca h3 {
+  margin-top: 15px;
+  margin-bottom: 5px;
 }
-
-.acerca-section li {
-  margin-bottom: 6px;
-} */
