@@ -1,16 +1,75 @@
-# React + Vite
+# Chat Web - Simulación de aplicación de chat
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Descripción del proyecto
 
-Currently, two official plugins are available:
+Este proyecto consiste en una aplicación web desarrollada con React que simula el funcionamiento de un sistema de chat similar a los utilizados en dispositivos móviles.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+La aplicación permite visualizar una lista de contactos, seleccionar una conversación y enviar mensajes dentro de la interfaz del chat.
 
-## React Compiler
+Además, incluye un sistema básico de autenticación donde los usuarios deben iniciar sesión o registrarse para poder acceder a las funcionalidades principales de la aplicación.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Este proyecto fue realizado como trabajo práctico dentro de una diplomatura de desarrollo web.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tecnologías utilizadas
+
+Las principales tecnologías utilizadas en el proyecto son:
+
+- React
+- React Router DOM
+- Context API
+- JavaScript (ES6)
+- CSS
+- Local Storage
+
+---
+
+## Ejecución del proyecto en entorno local
+
+Para ejecutar el proyecto localmente se deben seguir los siguientes pasos:
+
+1. Clonar el repositorio
+
+git clone URL_DEL_REPOSITORIO
+
+2. Instalar las dependencias
+
+npm install
+
+3. Ejecutar el servidor de desarrollo
+
+npm run dev
+
+4. Abrir el navegador en
+
+http://localhost:5173
+
+---
+## Estructura del proyecto
+
+La estructura principal del proyecto está organizada de la siguiente manera:
+
+src/
+ ├ components/   → componentes reutilizables de la interfaz
+ ├ context/      → manejo del estado global de la aplicación
+ ├ router/       → configuración de las rutas
+ ├ services/     → datos simulados (mock API)
+ ├ styles/       → estilos del proyecto
+ └ views/        → páginas principales de la aplicación
+
+---
+## Funcionalidades principales
+
+- Inicio de sesión de usuarios
+- Registro de nuevos usuarios
+- Rutas protegidas para usuarios autenticados
+- Visualización de lista de contactos
+- Simulación de conversaciones dentro del chat
+- Persistencia de sesión utilizando Local Storage
+
+---
+
+## Autor
+
+Joaquin E.Ottaviani
