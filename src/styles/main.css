@@ -260,3 +260,43 @@ section form button:hover {
     display: none;
   }
 }
+
+
+/* Acerca
+.acerca {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 30px;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+.acerca h1 {
+  text-align: center;
+  margin-bottom: 40px;
+  color: #222;
+}
+
+.acerca-section {
+  margin-bottom: 35px;
+}
+
+.acerca-section h2 {
+  margin-bottom: 10px;
+  color: #333;
+  border-bottom: 2px solid #e5e5e5;
+  padding-bottom: 5px;
+}
+
+.acerca-section p {
+  margin-bottom: 10px;
+  color: #555;
+}
+
+.acerca-section ul {
+  padding-left: 20px;
+}
+
+.acerca-section li {
+  margin-bottom: 6px;
+} */
