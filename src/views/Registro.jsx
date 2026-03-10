@@ -70,7 +70,7 @@ navigate("/")
 
 return (
     <section>
-  <h2>Registro</h2>
+  <h2 className="title-registro">Registro</h2>
 
 <form onSubmit={handleSubmit}>
 <input
