@@ -1,6 +1,7 @@
 import { useContext, useState } from "react"
 import { ChatContext } from "../context/ChatContext"
 import { useNavigate } from "react-router-dom"
+import { Link } from "react-router-dom"
 
 const Login = () => {
   const [email, setEmail] = useState("")
@@ -52,6 +53,10 @@ const Login = () => {
         {
           error && <p className="error-form">Error al ingresar</p>
         }
+         
+         <p className="register-link">
+      ¿No tenés cuenta? <Link to="/registro">Registrarse</Link>
+    </p>
       </form>
     </section>
   )
